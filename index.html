@@ -1,0 +1,444 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cilok Finance - Raffi R</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- LOGIN SECTION -->
+    <div id="login-section" class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-100">
+            <div class="text-center mb-8">
+                <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-slate-800">Cilok Finance</h1>
+                <p class="text-slate-500 italic">Oleh: Raffi R</p>
+            </div>
+            
+            <div id="login-error" class="hidden mb-4 p-3 bg-red-100 text-red-600 rounded-lg text-sm text-center">
+                Username atau Password salah!
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Username Admin</label>
+                    <input type="text" id="username" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Masukkan username">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                    <input type="password" id="password" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="********">
+                </div>
+                <button onclick="handleLogin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition duration-200 shadow-md">
+                    Masuk ke Sistem
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SECTION (Hidden by default) -->
+    <div id="app-section" class="hidden">
+        <!-- Sidebar & Mobile Header -->
+        <nav class="bg-blue-700 text-white p-4 sticky top-0 z-50 shadow-md flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="font-bold text-xl tracking-tight">CILOK FINANCE <span class="text-blue-200 text-sm font-normal">| Raffi R</span></span>
+            </div>
+            <button onclick="handleLogout()" class="text-sm bg-blue-800 hover:bg-blue-900 px-3 py-1.5 rounded-lg transition">
+                Logout
+            </button>
+        </nav>
+
+        <div class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+            
+            <!-- Sidebar / Menu Navigation -->
+            <aside class="md:col-span-1 space-y-2">
+                <button onclick="showPage('dashboard')" class="nav-btn w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 bg-blue-600 text-white shadow-md transition" id="nav-dashboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" /><path d="M12 2.252A8.001 8.001 0 0117.748 8H12V2.252z" /></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button onclick="showPage('transaksi')" class="nav-btn w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-slate-600 hover:bg-white transition" id="nav-transaksi">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" /><path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd" /></svg>
+                    <span>Catat Transaksi</span>
+                </button>
+                <button onclick="showPage('anggaran')" class="nav-btn w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-slate-600 hover:bg-white transition" id="nav-anggaran">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z" /><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" /></svg>
+                    <span>Manajemen Anggaran</span>
+                </button>
+                <button onclick="showPage('laporan')" class="nav-btn w-full text-left px-4 py-3 rounded-xl flex items-center space-x-3 text-slate-600 hover:bg-white transition" id="nav-laporan">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7zm-3 1a1 1 0 10-2 0v3a1 1 0 102 0V8zM8 9a1 1 0 00-2 0v2a1 1 0 102 0V9z" clip-rule="evenodd" /></svg>
+                    <span>Laporan & Statistik</span>
+                </button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="md:col-span-3">
+                
+                <!-- DASHBOARD PAGE -->
+                <div id="page-dashboard" class="page-content space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                            <p class="text-sm text-slate-500 font-medium uppercase tracking-wider">Total Saldo (In vs Out)</p>
+                            <div class="mt-4 flex items-end space-x-4">
+                                <div>
+                                    <h2 id="total-balance" class="text-3xl font-bold text-slate-800">Rp 0</h2>
+                                    <div class="mt-2 text-sm flex space-x-4">
+                                        <span class="text-green-600 font-medium">↑ In: <span id="total-in">Rp 0</span></span>
+                                        <span class="text-red-600 font-medium">↓ Out: <span id="total-out">Rp 0</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                            <p class="text-sm text-slate-500 font-medium uppercase tracking-wider">Sisa Anggaran Bulan Ini</p>
+                            <div class="mt-4">
+                                <h2 id="remaining-budget" class="text-3xl font-bold text-blue-600">Rp 0</h2>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5 mt-3">
+                                    <div id="budget-progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifikasi Alert -->
+                    <div id="limit-alert" class="hidden p-4 bg-orange-100 border-l-4 border-orange-500 text-orange-700 rounded shadow-sm">
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                            <span class="font-bold">Peringatan:</span> <span class="ml-1">Pengeluaran melebihi limit kategori!</span>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="p-4 border-b border-slate-100 flex justify-between items-center">
+                            <h3 class="font-semibold text-slate-800">Transaksi Terakhir</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+                                    <tr>
+                                        <th class="px-6 py-3">Tanggal</th>
+                                        <th class="px-6 py-3">Kategori</th>
+                                        <th class="px-6 py-3 text-right">Nominal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-transactions-list" class="divide-y divide-slate-100">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRANSAKSI PAGE -->
+                <div id="page-transaksi" class="page-content hidden space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">Catat Transaksi Baru</h3>
+                        <form id="transaction-form" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Jenis</label>
+                                    <select id="t-type" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                        <option value="in">Pemasukan (Gaji, Bonus, dll)</option>
+                                        <option value="out">Pengeluaran (Makan, Transport, dll)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+                                    <select id="t-category" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                        <!-- Will be populated based on type -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Nominal (Rp)</label>
+                                    <input type="number" id="t-amount" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Contoh: 50000">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Bukti Transaksi (Link Drive)</label>
+                                    <input type="text" id="t-link" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="https://drive.google.com/...">
+                                </div>
+                            </div>
+                            <button type="button" onclick="addTransaction()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl shadow-lg transition transform active:scale-95">
+                                Simpan Transaksi
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ANGGARAN PAGE -->
+                <div id="page-anggaran" class="page-content hidden space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Manajemen Anggaran (Budgeting)</h3>
+                        <div id="budget-list" class="space-y-6">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LAPORAN PAGE -->
+                <div id="page-laporan" class="page-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-4 text-center">Grafik Pengeluaran per Kategori</h3>
+                            <div class="h-64">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                            <h3 class="font-bold text-slate-800 mb-4">Ringkasan Laporan</h3>
+                            <div class="space-y-4">
+                                <div class="p-4 bg-slate-50 rounded-xl">
+                                    <p class="text-xs text-slate-500 uppercase">Rekap Bulanan</p>
+                                    <p id="monthly-recap" class="text-lg font-semibold text-slate-800">Rp 0</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-xl">
+                                    <p class="text-xs text-slate-500 uppercase">Rekap Tahunan</p>
+                                    <p id="yearly-recap" class="text-lg font-semibold text-slate-800">Rp 0</p>
+                                </div>
+                                <button onclick="window.print()" class="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold py-2 rounded-xl transition">
+                                    Cetak Laporan Keuangan (PDF)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Data State
+        let transactions = [];
+        let budgets = {
+            "Makan": 2000000,
+            "Transport": 500000,
+            "Cicilan": 1500000,
+            "Lain-lain": 500000
+        };
+        const categories = {
+            in: ["Gaji", "Bonus", "Investasi", "Lainnya"],
+            out: ["Makan", "Transport", "Cicilan", "Lain-lain"]
+        };
+
+        let chartInstance = null;
+
+        // AUTH LOGIC
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('login-error');
+
+            if (user === 'cilok' && pass === 'batagor') {
+                document.getElementById('login-section').classList.add('hidden');
+                document.getElementById('app-section').classList.remove('hidden');
+                initApp();
+            } else {
+                error.classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            location.reload();
+        }
+
+        // NAVIGATION
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            
+            // UI Button Active State
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-600', 'hover:bg-white');
+            });
+            const activeBtn = document.getElementById('nav-' + pageId);
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-white');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+
+            if (pageId === 'laporan') renderChart();
+        }
+
+        // CORE APP LOGIC
+        function initApp() {
+            updateCategoryDropdown();
+            renderDashboard();
+            renderBudgetList();
+            
+            // Listen for transaction type change to update categories
+            document.getElementById('t-type').addEventListener('change', updateCategoryDropdown);
+        }
+
+        function updateCategoryDropdown() {
+            const type = document.getElementById('t-type').value;
+            const select = document.getElementById('t-category');
+            select.innerHTML = '';
+            categories[type].forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                select.appendChild(opt);
+            });
+        }
+
+        function addTransaction() {
+            const type = document.getElementById('t-type').value;
+            const category = document.getElementById('t-category').value;
+            const amount = parseInt(document.getElementById('t-amount').value);
+            const link = document.getElementById('t-link').value;
+
+            if (!amount || amount <= 0) return alert('Masukkan nominal yang valid');
+
+            const newT = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString('id-ID'),
+                type,
+                category,
+                amount,
+                link
+            };
+
+            transactions.unshift(newT);
+            document.getElementById('transaction-form').reset();
+            updateCategoryDropdown();
+            
+            renderDashboard();
+            renderBudgetList();
+            showPage('dashboard');
+            
+            // Check budget limit alert
+            checkBudgetLimit(category);
+        }
+
+        function checkBudgetLimit(category) {
+            if (budgets[category]) {
+                const spent = transactions
+                    .filter(t => t.type === 'out' && t.category === category)
+                    .reduce((sum, t) => sum + t.amount, 0);
+                
+                if (spent > budgets[category]) {
+                    const alertBox = document.getElementById('limit-alert');
+                    alertBox.classList.remove('hidden');
+                    setTimeout(() => alertBox.classList.add('hidden'), 5000);
+                }
+            }
+        }
+
+        function renderDashboard() {
+            const totalIn = transactions.filter(t => t.type === 'in').reduce((s, t) => s + t.amount, 0);
+            const totalOut = transactions.filter(t => t.type === 'out').reduce((s, t) => s + t.amount, 0);
+          const balance = totalIn - totalOut;
+
+            document.getElementById('total-in').textContent = formatIDR(totalIn);
+            document.getElementById('total-out').textContent = formatIDR(totalOut);
+            document.getElementById('total-balance').textContent = formatIDR(balance);
+
+            // Budget Progress (Simplified total budget vs total out)
+            const totalBudget = Object.values(budgets).reduce((a, b) => a + b, 0);
+            const remaining = totalBudget - totalOut;
+            document.getElementById('remaining-budget').textContent = formatIDR(Math.max(0, remaining));
+            
+            const perc = Math.min(100, (totalOut / totalBudget) * 100);
+            document.getElementById('budget-progress-bar').style.width = perc + '%';
+
+            // List
+            const list = document.getElementById('recent-transactions-list');
+            list.innerHTML = '';
+            transactions.slice(0, 5).forEach(t => {
+                list.innerHTML += `
+                    <tr>
+                        <td class="px-6 py-4 text-sm text-slate-600">${t.date}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 text-xs font-medium rounded-full ${t.type === 'in' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                ${t.category}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm font-semibold text-right ${t.type === 'in' ? 'text-green-600' : 'text-red-600'}">
+                            ${t.type === 'in' ? '+' : '-'} ${formatIDR(t.amount)}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Summary text
+            document.getElementById('monthly-recap').textContent = formatIDR(totalIn - totalOut);
+            document.getElementById('yearly-recap').textContent = formatIDR((totalIn - totalOut) * 12);
+        }
+
+        function renderBudgetList() {
+            const container = document.getElementById('budget-list');
+            container.innerHTML = '';
+
+            for (const [cat, limit] of Object.entries(budgets)) {
+                const spent = transactions
+                    .filter(t => t.type === 'out' && t.category === cat)
+                    .reduce((s, t) => s + t.amount, 0);
+                const perc = Math.min(100, (spent / limit) * 100);
+                
+                container.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="font-medium text-slate-700">${cat}</span>
+                            <span class="text-slate-500">${formatIDR(spent)} / ${formatIDR(limit)}</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2">
+                            <div class="h-2 rounded-full ${perc > 90 ? 'bg-red-500' : 'bg-blue-500'}" style="width: ${perc}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+            const dataMap = {};
+            
+            transactions.filter(t => t.type === 'out').forEach(t => {
+                dataMap[t.category] = (dataMap[t.category] || 0) + t.amount;
+            });
+
+            const labels = Object.keys(dataMap);
+            const values = Object.values(dataMap);
+
+            if (chartInstance) chartInstance.destroy();
+            
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels.length ? labels : ['Belum Ada Data'],
+                    datasets: [{
+                        data: values.length ? values : [1],
+                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+
+        function formatIDR(num) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+        }
+    </script>
+</body>
+</html>
+
+```
